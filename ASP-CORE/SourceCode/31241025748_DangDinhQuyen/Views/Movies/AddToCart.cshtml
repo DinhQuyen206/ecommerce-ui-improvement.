@@ -1,0 +1,80 @@
+
+@model _31241025748_DangDinhQuyen.Models.HoaDon
+
+@{
+    ViewBag.Title = "Giỏ hàng";
+}
+
+<h2>Giỏ hàng của bạn</h2>
+
+<table id="cartTable" class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Số lượng</th>
+            <th>Sản phẩm</th>
+            <th class="text-end">Giá</th>
+            <th class="text-end">Thành tiền</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var hoaDonChiTiet in Model.ChiTietHoaDons)
+        {
+            <tr>
+                <td class="text-center">
+                    @hoaDonChiTiet.SoLuong
+                </td>
+
+                <td>
+                    @hoaDonChiTiet.MovieObj.Title
+                </td>
+
+                <td class="text-end">
+                    @hoaDonChiTiet.MovieObj.Price.ToString("N0")
+                </td>
+
+                <td class="text-end">
+                    @((hoaDonChiTiet.SoLuong *
+                       hoaDonChiTiet.MovieObj.Price).ToString("N0"))
+                </td>
+
+                <td>
+                    <a class="btn btn-sm btn-danger"
+                       asp-action="RemoveFromCart"
+                       asp-route-maMovies="@hoaDonChiTiet.MaMovie">
+                        Xóa
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+    <tfoot>
+        <tr>
+            <td colspan="3" class="text-end">
+                <strong>Tổng tiền:</strong>
+            </td>
+
+            <td class="text-end">
+                <strong>
+                    @Model.TongTien.ToString("N0") VNĐ
+                </strong>
+            </td>
+
+            <td></td>
+        </tr>
+    </tfoot>
+</table>
+
+<div class="text-center mt-4">
+    <a class="btn btn-primary"
+       asp-action="Index">
+        Tiếp tục mua hàng
+    </a>
+
+    <a class="btn btn-success"
+       asp-action="Checkout">
+        Thanh toán ngay
+    </a>
+</div>

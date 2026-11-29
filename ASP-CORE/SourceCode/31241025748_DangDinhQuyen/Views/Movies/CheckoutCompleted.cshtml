@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<div class="text-center mt-5">
+    <h2>Đặt hàng thành công!</h2>
+
+    <p>
+        Cảm ơn bạn đã đặt hàng.
+        Đơn hàng của bạn đã được lưu vào hệ thống.
+    </p>
+
+    <p>
+        Vui lòng kiểm tra email để xem xác nhận
+        nếu hệ thống gửi thư thành công.
+    </p>
+
+    <a asp-controller="Movies"
+       asp-action="Index"
+       class="btn btn-primary">
+        Tiếp tục mua hàng
+    </a>
+</div>

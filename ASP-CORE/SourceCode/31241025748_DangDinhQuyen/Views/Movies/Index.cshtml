@@ -1,0 +1,272 @@
+
+@model IEnumerable<_31241025748_DangDinhQuyen.Models.Movie>
+
+@{
+    ViewData["Title"] = "Cửa hàng phim";
+}
+
+<style>
+    .movie-page {
+        max-width: 1320px;
+        margin: auto;
+    }
+
+    .movie-header {
+        background: linear-gradient(120deg, #102b49, #2563a6);
+        border-radius: 18px;
+        padding: 32px;
+        color: white;
+        margin-bottom: 28px;
+    }
+
+    .movie-header h1 {
+        font-size: 30px;
+        font-weight: 750;
+        margin-bottom: 8px;
+    }
+
+    .movie-header p {
+        color: #e0eaf7;
+        margin-bottom: 0;
+    }
+
+    .movie-card {
+        border: 1px solid #e9edf3;
+        border-radius: 15px;
+        overflow: hidden;
+        background: white;
+        transition: transform .25s, box-shadow .25s;
+    }
+
+    .movie-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0,0,0,.12) !important;
+    }
+
+    .movie-poster {
+        width: 100%;
+        height: 330px;
+        object-fit: cover;
+        display: block;
+        background: #edf1f5;
+    }
+
+    .movie-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #172b4d;
+        margin-bottom: 12px;
+    }
+
+    .movie-rating {
+        color: #e9a400;
+        font-weight: 700;
+    }
+
+    .movie-price {
+        font-size: 23px;
+        color: #dc3545;
+        font-weight: 750;
+    }
+
+    .movie-summary {
+        color: #5f6b7a;
+        font-size: 14px;
+        line-height: 1.6;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .movie-meta {
+        font-size: 14px;
+        color: #596579;
+        margin-bottom: 8px;
+    }
+
+    .movie-genre {
+        display: inline-block;
+        background: #eaf3ff;
+        color: #1762b0;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .movie-buy {
+        border-radius: 9px;
+        padding: 11px;
+        font-weight: 650;
+    }
+
+    .movie-admin {
+        padding-top: 14px;
+        margin-top: 16px;
+        border-top: 1px solid #edf0f4;
+    }
+
+    .movie-admin a {
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+    .movie-admin a:hover {
+        text-decoration: underline;
+    }
+
+    @@media (max-width: 575px) {
+        .movie-header {
+            padding: 22px;
+        }
+
+        .movie-header h1 {
+            font-size: 23px;
+        }
+
+        .movie-poster {
+            height: 350px;
+        }
+
+        .movie-actions .btn {
+            width: 100%;
+            margin-bottom: 8px;
+        }
+    }
+</style>
+
+<div class="container movie-page py-4">
+
+    <!-- Tiêu đề cửa hàng -->
+    <div class="movie-header">
+        <h1>🎬 MOVIE STORE</h1>
+        <p>
+            Khám phá những bộ phim hấp dẫn
+            và lựa chọn bộ phim yêu thích của bạn.
+        </p>
+        <small>31241025748 - Đặng Đình Quyến</small>
+    </div>
+
+    <!-- Thanh quản lý -->
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h3 class="fw-bold mb-1">Danh sách phim</h3>
+            <span class="text-muted">
+                Khám phá bộ sưu tập phim của chúng tôi
+            </span>
+        </div>
+
+        <div class="movie-actions">
+            <a asp-action="Create"
+               class="btn btn-success">
+                + Thêm phim mới
+            </a>
+
+            <a asp-controller="Genres"
+               asp-action="Index"
+               class="btn btn-outline-primary">
+                Quản lý thể loại
+            </a>
+        </div>
+    </div>
+
+    <!-- Danh sách sản phẩm -->
+    <div class="row row-cols-1 row-cols-sm-2
+                row-cols-lg-3 g-4">
+
+        @foreach (var item in Model)
+        {
+            var poster = string.IsNullOrWhiteSpace(item.PicturePath)
+                ? Url.Content("~/images/no-image.jpg")
+                : Url.Content(item.PicturePath);
+
+            <div class="col">
+                <div class="card movie-card h-100 shadow-sm">
+
+                    <!-- Poster -->
+                    <img src="@poster"
+                         alt="@item.Title"
+                         class="movie-poster"
+                         loading="lazy"
+                         onerror="this.onerror=null;this.src='/images/no-image.jpg';" />
+
+                    <div class="card-body d-flex flex-column p-4">
+
+                        <!-- Thể loại -->
+                        <div class="mb-3">
+                            <span class="movie-genre">
+                                @(item.GenreObj?.Name ?? "Chưa phân loại")
+                            </span>
+                        </div>
+
+                        <!-- Tiêu đề -->
+                        <h5 class="movie-title">
+                            @item.Title
+                        </h5>
+
+                        <!-- Đánh giá -->
+                        <div class="mb-2">
+                            <span class="movie-rating">★</span>
+                            <strong>@item.Rated / 5</strong>
+                            <span class="text-muted small">
+                                Đánh giá
+                            </span>
+                        </div>
+
+                        <!-- Giá -->
+                        <div class="movie-price mb-3">
+                            @item.Price.ToString("N0") VNĐ
+                        </div>
+
+                        <!-- Tóm tắt -->
+                        <p class="movie-summary">
+                            @item.Summary
+                        </p>
+
+                        <!-- Ngày phát hành -->
+                        <p class="movie-meta">
+                            <strong>Ngày phát hành:</strong>
+                            @item.ReleaseDate.ToString("dd/MM/yyyy")
+                        </p>
+
+                        <!-- Mua và quản lý -->
+                        <div class="mt-auto">
+
+                            <a asp-action="AddToCart"
+                               asp-route-id="@item.ID"
+                               class="btn btn-primary movie-buy w-100">
+                                🛒 Mua ngay
+                            </a>
+
+                            <div class="movie-admin d-flex
+                                        justify-content-between gap-2">
+
+                                <a asp-action="Details"
+                                   asp-route-id="@item.ID">
+                                    Chi tiết
+                                </a>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.ID">
+                                    Chỉnh sửa
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.ID"
+                                   class="text-danger">
+                                    Xóa
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+
+</div>

@@ -3,7 +3,6 @@
 Các ảnh được trích theo đúng **số thứ tự Hình 01–60** trong báo cáo Word đã chỉnh sửa. 
 Các ảnh có dữ liệu tài khoản, email, số điện thoại và username kết nối đã được che trước khi dùng trong repository công khai.
 
-**Lưu ý:** Gói ZIP này chỉ chứa ảnh minh chứng và danh sách chú thích; không bao gồm mã nguồn hoặc file cấu hình bí mật.
 
 | STT | Tên file | Chú thích |
 |---:|---|---|
@@ -68,11 +67,6 @@ Các ảnh có dữ liệu tài khoản, email, số điện thoại và usernam
 | 59 | [Hinh_59.png](Hinh_59.png) | Kết quả chạy Migration cho nghiệp vụ đơn hàng và giỏ hàng. |
 | 60 | [Hinh_60.png](Hinh_60.png) | Dòng nhận diện sinh viên trong chân trang giao diện. |
 
-## Cách đưa lên GitHub
-
-1. Giải nén file ZIP trên máy.
-2. Mở repository GitHub hiện có, vào thư mục `ASP-CORE/Report/`.
-3. Chọn **Add file → Upload files**, kéo thư mục `images` (hoặc toàn bộ file bên trong `images`) vào.
 4. Kiểm tra trên GitHub có `ASP-CORE/Report/images/Hinh_01.png` đến `Hinh_60.png` và file `README.md`.
 
 Không upload file ZIP trực tiếp nếu muốn GitHub hiển thị từng ảnh: trang GitHub không tự giải nén file ZIP.
